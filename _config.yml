@@ -13,6 +13,11 @@ nav:
     url: /
   - title: AI Infra
     url: /categories/ai-infra/
+    children:
+      - title: 前置知识
+        url: /categories/ai-infra-preliminary/
+      - title: CUDA 编程
+        url: /categories/ai-infra-cuda/
   - title: Agent 开发
     url: /categories/agent-dev/
   - title: 开发组件

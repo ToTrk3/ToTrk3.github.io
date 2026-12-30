@@ -14,9 +14,49 @@
 
       <div class="trigger">
         {%- for item in site.nav -%}
+        {%- if item.children -%}
+        <details class="nav-dropdown">
+          <summary class="page-link">{{ item.title | escape }} <span class="caret">&#9662;</span></summary>
+          <div class="dropdown-menu">
+            <a class="page-link" href="{{ item.url | relative_url }}">{{ item.title | escape }} 总览</a>
+            {%- for child in item.children -%}
+            <a class="page-link" href="{{ child.url | relative_url }}">{{ child.title | escape }}</a>
+            {%- endfor -%}
+          </div>
+        </details>
+        {%- else -%}
         <a class="page-link" href="{{ item.url | relative_url }}">{{ item.title | escape }}</a>
+        {%- endif -%}
         {%- endfor -%}
       </div>
     </nav>
   </div>
 </header>
+
+<style>
+.nav-dropdown { position: relative; }
+.nav-dropdown > summary { list-style: none; cursor: pointer; }
+.nav-dropdown > summary::-webkit-details-marker { display: none; }
+.nav-dropdown .caret { font-size: 0.8em; opacity: 0.7; }
+.nav-dropdown .dropdown-menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 170px;
+  background: #fff;
+  border: 1px solid #e0e0e0;
+  z-index: 20;
+  padding: 4px 0;
+}
+.nav-dropdown[open] .dropdown-menu { display: block; }
+.nav-dropdown .dropdown-menu .page-link {
+  display: block;
+  padding: 6px 14px;
+  white-space: nowrap;
+}
+.nav-dropdown .dropdown-menu .page-link:hover { background: #f5f5f5; }
+@media screen and (max-width: 800px) {
+  .nav-dropdown .dropdown-menu { position: static; border: 0; min-width: 0; padding: 0 0 0 16px; }
+}
+</style>
