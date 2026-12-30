@@ -1,7 +1,25 @@
-title: Infra 学习笔记
-description: 基础设施、架构与个人技术沉淀
+title: 学习笔记
+description: 技术学习、实践与沉淀
 author: ToTrk3
 email: 1515997875@qq.com
 theme: minima
 markdown: kramdown
 timezone: Asia/Shanghai
+permalink: /:year/:month/:day/:title.html
+
+# 顶部导航栏目：新增分类时，在这里加一行，并新建对应的 categories/*.md
+nav:
+  - title: 首页
+    url: /
+  - title: AI Infra
+    url: /categories/ai-infra/
+  - title: Agent 开发
+    url: /categories/agent-dev/
+  - title: 开发组件
+    url: /categories/dev-components/
+  - title: 云原生
+    url: /categories/cloud-native/
+  - title: 系统运维
+    url: /categories/ops/
+  - title: 随笔
+    url: /categories/misc/

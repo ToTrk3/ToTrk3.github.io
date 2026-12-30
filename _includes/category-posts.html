@@ -1,0 +1,15 @@
+{%- assign cat_posts = site.posts | where_exp: "post", "post.categories contains include.cat" -%}
+{%- if cat_posts.size > 0 -%}
+<ul class="post-list">
+  {%- for post in cat_posts -%}
+  <li>
+    <span class="post-meta">{{ post.date | date: "%b %-d, %Y" }}</span>
+    <h3>
+      <a class="post-link" href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
+    </h3>
+  </li>
+  {%- endfor -%}
+</ul>
+{%- else -%}
+<p>本栏目暂无文章，敬请期待。在 <code>_posts/</code> 下新建文章并在 Front Matter 里设置 <code>categories: [{{ include.cat }}]</code> 即可自动收录到这里。</p>
+{%- endif -%}
