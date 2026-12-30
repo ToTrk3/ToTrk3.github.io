@@ -3,31 +3,26 @@
 
   <div class="wrapper">
     <div class="footer-narrow">
-      <ul class="contact-list">
-        {%- if site.author -%}
-        <li class="p-name">{{ site.author | escape }}</li>
-        {%- endif -%}
-        {%- if site.email -%}
-        <li><a class="u-email" href="mailto:{{ site.email }}">{{ site.email }}</a></li>
-        {%- endif -%}
-      </ul>
       {%- if site.description -%}
-      <p class="footer-desc">{{- site.description | escape -}}</p>
+      <span class="footer-desc">{{- site.description | escape -}}</span>
       {%- endif -%}
-      <p class="rss-subscribe">subscribe <a href="{{ '/feed.xml' | relative_url }}">via RSS</a></p>
+      <span class="rss-subscribe">subscribe <a href="{{ '/feed.xml' | relative_url }}">via RSS</a></span>
     </div>
   </div>
 </footer>
 
 <style>
-.site-footer { padding: 14px 0; }
-.footer-narrow { width: 33.333%; min-width: 220px; font-size: 13px; line-height: 1.55; color: #828282; }
-.footer-narrow .contact-list { list-style: none; margin-left: 0; margin-bottom: 6px; }
-.footer-narrow .contact-list .p-name { color: #424242; font-weight: 600; font-size: 14px; }
-.footer-narrow .contact-list li + li { margin-top: 2px; }
-.footer-narrow .footer-desc { margin-bottom: 10px; }
-.footer-narrow .rss-subscribe { font-size: 12px; margin-bottom: 0; }
-@media screen and (max-width: 600px) {
-  .footer-narrow { width: 100%; }
+.site-footer { padding: 8px 0; }
+.footer-narrow {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 18px;
+  font-size: 13px;
+  line-height: 1.4;
+  color: #828282;
 }
+.footer-narrow .footer-desc,
+.footer-narrow .rss-subscribe { margin: 0; }
 </style>
