@@ -1,7 +1,6 @@
 <header class="site-header" role="banner">
 
   <div class="wrapper">
-    <a class="site-title" rel="author" href="{{ '/' | relative_url }}">{{ site.title | escape }}</a>
     <nav class="site-nav">
       <input type="checkbox" id="nav-trigger" class="nav-trigger" />
       <label for="nav-trigger">
@@ -34,8 +33,6 @@
 </header>
 
 <style>
-.site-header .wrapper { display: flex; flex-direction: column; align-items: center; }
-.site-header .site-title { float: none; }
 @media screen and (min-width: 601px) {
   .site-header .site-nav { float: none; width: 100%; text-align: center; }
   .site-header .site-nav .trigger { display: flex; justify-content: center; }

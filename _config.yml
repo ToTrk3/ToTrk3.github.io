@@ -9,7 +9,7 @@ permalink: /:year/:month/:day/:title.html
 
 # 顶部导航栏目：新增分类时，在这里加一行，并新建对应的 categories/*.md
 nav:
-  - title: 首页
+  - title: 学习笔记
     url: /
   - title: AI Infra
     url: /categories/ai-infra/
