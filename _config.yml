@@ -17,9 +17,5 @@ nav:
     url: /categories/agent-dev/
   - title: 开发组件
     url: /categories/dev-components/
-  - title: 云原生
-    url: /categories/cloud-native/
-  - title: 系统运维
-    url: /categories/ops/
   - title: 随笔
     url: /categories/misc/
